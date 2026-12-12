@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Козыбаевцы — соцсеть университета</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#14213d;--mute:#6b7488;--line:#e3e6ee;--brand:#12305f;--gold:#e0a526;--on-brand:#fff;--heart:#e5384f;--font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--logo:'Unbounded','Onest',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--card:#142038;--ink:#eef1f8;--mute:#9aa5bd;--line:#24324f;--brand:#e0a526;--on-brand:#14213d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1426;--card:#142038;--ink:#eef1f8;--mute:#9aa5bd;--line:#24324f;--brand:#e0a526;--on-brand:#14213d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font:600 17px var(--logo);color:var(--brand);letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--gold)}
+.new{background:var(--brand);color:var(--on-brand);padding:8px 14px;border-radius:999px;font-weight:600}
+main{max-width:640px;margin:0 auto;padding:12px 12px 90px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 12px;scrollbar-width:none}
+.story{flex:none;width:68px;text-align:center;font-size:12px;color:var(--mute)}
+.ring{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--brand),var(--gold));margin-bottom:4px}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--card);font-size:24px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 4px 12px;scrollbar-width:none}
+.chip{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
+.head b{display:block;line-height:1.2}
+.head small{color:var(--mute)}
+.tag{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--brand);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--gold)}}
+.pic{aspect-ratio:1/1;display:grid;place-items:center;font-size:88px;background-size:cover;background-position:center;position:relative;user-select:none}
+.pic .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:600 19px/1.25 var(--logo);font-size:16px}
+.heartpop{position:absolute;font-size:96px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:scale(.6)}
+.heartpop.go{opacity:.95;transform:scale(1)}
+.acts{display:flex;gap:4px;padding:6px 8px 0}
+.act{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;color:var(--ink)}
+.act svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+.act.on svg{fill:var(--heart);stroke:var(--heart)}
+.act.saved svg{fill:var(--gold);stroke:var(--gold)}
+.sp{flex:1}
+.body{padding:2px 14px 12px}
+.body p{margin:2px 0 6px}
+.cm{color:var(--mute);font-size:14px;margin:2px 0}
+.cm b{color:var(--ink)}
+.cf{display:flex;gap:8px;margin-top:8px}
+.cf input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit}
+.cf button{color:var(--brand);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf button{color:var(--gold)}}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:640px;margin:0 auto;display:flex}
+nav button{flex:1;padding:10px 0;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button[aria-current="page"]{color:var(--brand);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[aria-current="page"]{color:var(--gold)}}
+nav span{font-size:20px}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.prof h2{margin:8px 0 2px;font:600 18px var(--logo)}
+.stats{display:flex;gap:22px;margin-top:12px}.stats b{display:block;font-size:18px}.stats small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid div{aspect-ratio:1;display:grid;place-items:center;font-size:36px;background-size:cover;background-position:center;border-radius:4px}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+.m{padding:18px;display:grid;gap:12px}
+.m h3{margin:0;font:600 16px var(--logo)}
+.m textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.m select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px;font:inherit}
+.up{border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--mute);cursor:pointer;display:block}
+.up img{max-width:100%;max-height:180px;border-radius:8px;display:block;margin:0 auto}
+.up input{display:none}
+.row{display:flex;gap:8px;justify-content:flex-end}
+.row .ghost{padding:9px 14px;color:var(--mute)}
+.row .go{background:var(--brand);color:var(--on-brand);padding:9px 18px;border-radius:999px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#login{position:fixed;inset:0;z-index:50;background:var(--brand);display:grid;place-items:center;padding:20px}
+#login .box{background:var(--card);border-radius:18px;padding:24px;width:min(400px,100%);display:grid;gap:12px}
+#login h1{margin:0;font:600 20px var(--logo)}
+.in{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px;font:inherit;width:100%}
+.err{color:var(--heart);font-size:13px;min-height:18px}
+.btn{background:var(--brand);color:var(--on-brand);padding:11px 18px;border-radius:999px;font-weight:600}
+.sm{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;gap:12px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tg input{margin-right:4px}.tg{cursor:pointer;background:var(--bg);border-radius:999px;padding:3px 10px;font-size:13px}
+.two{display:flex;gap:8px}
+.crush{flex:1;background:var(--heart);color:#fff;padding:9px;border-radius:999px;font-weight:600}
+.crush.sent{background:var(--bg);color:var(--mute)}
+.msg{flex:1;border:1px solid var(--line);padding:9px;border-radius:999px}
+.row2{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;width:100%;text-align:left}
+.row2>span:last-child{min-width:0}
+.row2 small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub{width:fit-content;max-width:78%;padding:8px 12px;border-radius:16px;margin:4px 0;background:var(--card);border:1px solid var(--line)}
+.bub.me{margin-left:auto;background:var(--brand);color:var(--on-brand);border:0}
+.chatbox{min-height:45vh}
+.mini{border-radius:10px;padding:10px;margin-bottom:4px;font-size:13px;color:#fff}
+:root{--line:#c6cee0}
+header{background:#12305f;border:0}.logo{color:#fff}.logo i{color:var(--gold)}.new{background:var(--gold);color:#14213d}
+.post,.card,.prof{border:1px solid var(--line);box-shadow:0 3px 14px rgba(18,48,95,.13)}
+.fb{display:inline-block;margin-left:6px;font:600 11px/1 var(--font);padding:3px 7px;border-radius:6px;background:#fdf0cf;color:#6b4b00;vertical-align:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb{background:rgba(224,165,38,.2);color:var(--gold)}}
+.bd{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gold);color:#14213d}
+.seg{display:flex;gap:8px;margin-bottom:10px}
+.join{flex:1;background:var(--gold);color:#14213d;padding:9px;border-radius:999px;font-weight:700}.join.on{background:var(--bg);color:var(--mute)}
+.ring{box-shadow:0 0 0 2px var(--bg)}
+.pic{touch-action:manipulation}
+.heartpop{inset:0;display:grid;place-items:center;font-size:110px;opacity:0;transform:none}
+.heartpop.go{animation:hp .8s ease-out}
+@keyframes hp{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.25)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.toast{top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-14px);background:#12305f;color:#fff;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:14px;padding:11px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw;transition:opacity .25s,transform .25s;z-index:60}
+.toast.show{transform:translate(-50%,0)}
+.prof{padding:0 18px 18px;overflow:hidden}
+.cover{height:90px;margin:0 -18px;background:linear-gradient(120deg,#12305f,#2a5db0 60%,var(--gold))}
+.ava.big{width:88px;height:88px;font-size:42px;border:4px solid var(--gold);margin-top:-44px;position:relative;background:#12305f}
+.prof p{margin:8px 0}.prof .btn{margin-top:14px;width:100%}
+#sv{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;color:#fff;padding-top:env(safe-area-inset-top,0px)}
+#sv[hidden]{display:none}
+.sbar{margin:10px 12px 0;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}
+.sbar i{display:block;height:100%;background:#fff;transform-origin:left;animation:sf 5s linear forwards}
+@keyframes sf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.shd{display:flex;align-items:center;gap:10px;padding:12px}.shd small{opacity:.85}.shd button{margin-left:auto;font-size:22px;color:#fff}
+.sbody{flex:1;display:grid;place-content:center;text-align:center;gap:16px;padding:20px;cursor:pointer}
+#sve{font-size:120px}#svt{font:600 20px/1.3 var(--logo);margin:0;max-width:420px}
+.sft{padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-width:640px;width:100%;margin:0 auto}
+.rx{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.rx button{font-size:28px;padding:4px 10px;background:rgba(255,255,255,.2);border-radius:999px}
+.sft .cf input{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}.sft .cf button{color:#fff}
+.tdy{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px}
+.tdy span{background:var(--gold);color:#14213d;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.tcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px;scrollbar-width:none}
+.tc{flex:none;width:min(300px,84%);scroll-snap-align:start;background:linear-gradient(160deg,#12305f,#1d4c94);color:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(18,48,95,.3);display:grid;gap:8px;align-content:start}
+.tc .sm{color:rgba(255,255,255,.78)}
+.fr{display:flex;align-items:center;gap:8px}.fr .ava{width:30px;height:30px;font-size:15px;background:rgba(255,255,255,.2)}.fr>span:nth-child(2){flex:1}
+.mini2{background:var(--gold);color:#14213d;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}
+.pl{display:flex;align-items:center;gap:8px;font-size:14px}.pl>span:first-child{flex:1}
+.pl button{background:rgba(255,255,255,.15);border-radius:8px;padding:3px 7px}.pl button.on{background:var(--gold)}
+.opt{background:rgba(255,255,255,.14);border-radius:10px;padding:9px 10px;text-align:left;color:#fff}
+.bar2{position:relative;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;overflow:hidden}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;background:rgba(224,165,38,.55)}.bar2 span,.bar2 b{position:relative}
+nav button{font-size:11px}nav button[hidden]{display:none}
+.cnt{font-style:normal;background:var(--heart);color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
+.adbar{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px;background:rgba(224,165,38,.14)}
+.adbar button{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--gold)}
+.act.rp span{font-size:13px;color:var(--mute)}
+.xdel{color:var(--heart);font-size:12px;margin-left:6px}
+.cnts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.cnts div{background:linear-gradient(160deg,#12305f,#1d4c94);color:#fff;border-radius:14px;padding:12px;text-align:center}
+.cnts b{display:block;font-size:26px;color:var(--gold)}
+.ban{background:rgba(229,56,79,.12);color:var(--heart);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.lock{background:var(--bg);border-radius:12px;padding:14px;margin-top:12px;color:var(--mute)}
+.fr2{display:flex;gap:8px;align-items:center;padding:6px 0}.fr2 b{flex:1}
+.ava.s2{width:32px;height:32px;font-size:16px;background:var(--bg)}
+.gh{background:var(--bg);color:var(--mute)}
+.stats button{text-align:left}
+.rrs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rr{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:8px;cursor:pointer}
+.rr:has(input:checked){border-color:var(--gold);background:var(--bg)}
+#svx{margin-left:0}.h3{margin:14px 0 4px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Козыбаев<i>цы</i><span class="fb" id="hadm" style="display:none;background:var(--gold);color:#14213d">Администратор</span></div><button class="new" id="openNew">+ Пост</button></div></header>
+<main id="app"></main>
+<nav><div>
+<button data-tab="feed"><span>🏠</span>Лента</button>
+<button data-tab="search"><span>🔎</span>Поиск</button>
+<button data-tab="meet"><span>💘</span>Знакомства</button>
+<button data-tab="chats"><span>💬</span>Чаты</button>
+<button data-tab="me"><span>🙂</span>Профиль</button>
+<button data-tab="admin" id="nadm" hidden><span>🛡️</span>Админ</button>
+</div></nav>
+
+<dialog id="dlg"><div class="m">
+<h3>Новый пост</h3>
+<label class="up" id="upl"><span id="upt">Нажмите, чтобы добавить фото</span><input type="file" accept="image/*" id="file"></label>
+<textarea id="txt" placeholder="Что происходит в университете?"></textarea>
+<select id="cat"><option>Студенческая жизнь</option><option>Новости вуза</option><option>Спорт</option><option>Наука</option><option>Подслушано</option><option>Взаимопомощь</option></select>
+<label class="sm" id="offl" style="display:none"><input type="checkbox" id="off"> Официальное объявление университета (закрепить вверху)</label>
+<div class="row"><button class="ghost" id="cancel">Отмена</button><button class="go" id="pub">Опубликовать</button></div>
+</div></dialog>
+<dialog id="mt"><div class="m" style="text-align:center"><div style="font-size:56px">💞</div><h3>У вас взаимная симпатия!</h3><p id="mtx"></p><div class="row"><button class="ghost" id="mtl">Позже</button><button class="go" id="mtw">Написать</button></div></div></dialog>
+<dialog id="sh"><div class="m"><h3>Отправить пост другу</h3><div id="shl"></div><div class="row"><button class="ghost" id="shc">Закрыть</button></div></div></dialog>
+<div id="login"><div class="box"><h1 id="lg1">Козыбаевцы</h1><p class="sm">Вход только для студентов и сотрудников университета по университетской почте.</p>
+<div id="s1" style="display:grid;gap:12px"><input class="in" id="em" type="email" placeholder="name@nkzu.kz" autocomplete="email"><label class="sm"><input type="checkbox" id="ag"> Мне есть 18 лет, я учусь или работаю в университете</label></div>
+<div id="s2" style="display:none;gap:12px"><p class="sm" id="lsm"></p><input class="in" id="cd" inputmode="numeric" maxlength="10" placeholder="Код из письма"></div>
+<div class="err" id="er"></div><button class="btn" id="lgo">Получить код</button></div></div>
+<dialog id="cf"><div class="m" style="text-align:center"><div style="font-size:44px">⚠️</div><h3 id="cft"></h3><p id="cfx" class="sm"></p><div class="row"><button class="ghost" id="cfc">Отмена</button><button class="go" id="cfo" style="background:var(--heart);color:#fff">Подтвердить</button></div></div></dialog>
+<dialog id="rp"><div class="m"><h3>🚩 Пожаловаться на пост</h3><p class="sm">Выберите причину. Жалоба попадёт модераторам.</p><div class="rrs"><label class="rr"><input type="radio" name="rr" value="Спам">Спам</label><label class="rr"><input type="radio" name="rr" value="Оскорбление">Оскорбление</label><label class="rr"><input type="radio" name="rr" value="Фейк">Фейк</label><label class="rr"><input type="radio" name="rr" value="Другое">Другое</label></div><textarea id="rpn" placeholder="Комментарий (необязательно)"></textarea><div class="row"><button class="ghost" id="rpc">Отмена</button><button class="go" id="rps">Отправить</button></div></div></dialog>
+<dialog id="ls"><div class="m"><h3 id="lst"></h3><div id="lsb"></div><div class="row"><button class="ghost" id="lsc">Закрыть</button></div></div></dialog>
+<div id="sv" hidden><div class="sbar"><i></i></div><div class="shd"><b id="svn"></b><small id="svf"></small><button id="svdel" hidden aria-label="Удалить историю">🗑</button><button id="svx" aria-label="Закрыть">✕</button></div><div class="sbody" id="svb"><div id="sve"></div><p id="svt"></p></div><div class="sft"><div class="rx"><button data-rx="❤️">❤️</button><button data-rx="🔥">🔥</button><button data-rx="😂">😂</button><button data-rx="👏">👏</button></div><div class="cf"><input id="svi" placeholder="Ответить в чат" aria-label="Ответ"><button id="svs">Отправить</button></div></div></div>
+<dialog id="ep"><div class="m"><h3>Редактировать профиль</h3><input class="in" id="en" placeholder="Имя"><input class="in" id="ef" placeholder="Факультет · курс"><textarea id="eb" placeholder="О себе"></textarea><input class="in" id="ea" maxlength="4" placeholder="Эмодзи-аватар, например 😎"><select class="in" id="ek"><option value="">Корпус не указан</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><div class="sm">Интересы (для знакомств):</div><div class="tags" id="ei"></div><div class="row"><button class="ghost" id="ec">Отмена</button><button class="go" id="es">Сохранить</button></div></div></dialog>
+<dialog id="sd"><div class="m"><h3>Новая история (24 часа)</h3><input class="in" id="sde" maxlength="4" value="📷" placeholder="Эмодзи"><textarea id="sdt" maxlength="200" placeholder="Что происходит прямо сейчас?"></textarea><div class="row"><button class="ghost" id="sdc">Отмена</button><button class="go" id="sdo">Опубликовать</button></div></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ============ НАСТРОЙКИ: вставьте данные из Supabase → Project Settings → API ============ */
+const CFG={url:'https://ВАШ-ПРОЕКТ.supabase.co',key:'ВАШ-ANON-PUBLIC-КЛЮЧ',domain:'nkzu.kz'};
+/* ========================================================================================= */
+const sb=supabase.createClient(CFG.url,CFG.key);
+const ICON={
+heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.6 5c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>',
+chat:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7L3 21l2-5.6A8 8 0 1 1 21 12z"/></svg>',
+save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>'};
+const G=[['#12305f','#2a5db0'],['#e0a526','#f2d27a'],['#0e7c66','#52c2a6'],['#7a2e8a','#c17ad6'],['#b23a48','#f08a96']];
+const gi=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%5;
+const grad=i=>typeof i==='string'?grad(gi(i)):`linear-gradient(135deg,${G[i%5][0]},${G[i%5][1]})`;
+const INT=[['🎮','Геймеры'],['☕','Кофе'],['🌯','Донерка'],['🎬','Кино'],['🏐','Спорт'],['🎸','Музыка']];
+const ico=t=>(INT.find(i=>i[1]===t)||[''])[0];
+const CATS=['Все','Новости вуза','Студенческая жизнь','Спорт','Наука','Подслушано','Взаимопомощь'];
+const PLACES=[['🍽️','Столовая, 2 корпус'],['📚','Читальный зал'],['🧥','Гардероб, главный корпус']],SL=['Свободно','Людно','Очередь'],SD=['🟢','🟡','🔴'];
+const QZ={q:'Где вам лучше всего готовиться к сессии?',o:[['📚','Библиотека'],['🛏️','Общага'],['☕','Кофейня'],['🏠','Дома']]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+const day=(d=new Date())=>d.toLocaleDateString('sv');
+const fk=f=>(f||'').split(/[,·]/)[0].trim();
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<60?'только что':s<3600?Math.floor(s/60)+' мин назад':s<86400?Math.floor(s/3600)+' ч назад':s<172800?'вчера':Math.floor(s/86400)+' дн. назад'};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+
+/* ---------- состояние (всё приходит из Supabase) ---------- */
+let me=null,MP=null,isAdmin=false,ready=false;
+let P={},posts=[],CM={},LK={},FL=[],ST=[],RP=[],SV=new Set(),REAL={},MS=[],chats={},CR=new Set(),MT=[],GE=[],GJ=[],PL=[],QV=[],online=[];
+let tab='feed',filter='Все',cur=null,q='',mi='Все',mv='cards',at='rep',pendingFile=null,shareId=null,matchP=null,STV=[],si=0,stm,cfcb=null,rpId=null,lsP=null,busy=false;
+const inv=new Set(),shownM=new Set();
+const pn=id=>P[id]?.name||'Студент';
+const FOLLOW=()=>new Set(FL.filter(f=>f.follower_id===me&&f.status==='accepted').map(f=>f.followee_id));
+const REQS=()=>new Set(FL.filter(f=>f.follower_id===me&&f.status==='pending').map(f=>f.followee_id));
+const INREQ=()=>FL.filter(f=>f.followee_id===me&&f.status==='pending').map(f=>f.follower_id);
+const FOLLOWERS=id=>FL.filter(f=>f.followee_id===id&&f.status==='accepted').map(f=>f.follower_id);
+const FOLLOWING=id=>FL.filter(f=>f.follower_id===id&&f.status==='accepted').map(f=>f.followee_id);
+const blocked=id=>!!P[id]?.is_blocked;
+const ban=()=>{if(!isAdmin&&MP?.is_blocked){toast('⛔ Аккаунт заблокирован администратором');return true}return false};
+function who(p){
+ if(p.official||P[p.author_id]?.is_admin)return{n:'Администрация СКУ',e:'🏛️',g:0,fb:p.official?'Официально':'Администратор'};
+ if(!p.author_id)return{n:'Аноним',e:'🕶️',g:gi(p.id),fb:'Подслушано'};
+ const u=P[p.author_id]||{};return{n:u.name||'Студент',e:u.avatar||'🙂',g:gi(p.author_id),fb:u.faculty||''}}
+
+/* ---------- загрузка данных ---------- */
+const sel=async(t,f=x=>x)=>{const{data,error}=await f(sb.from(t).select('*'));if(error){console.error(t,error.message);return null}return data};
+const LD={
+ profiles:async()=>{const d=await sel('profiles');if(!d)return;P=Object.fromEntries(d.map(u=>[u.id,u]));MP=P[me];isAdmin=!!MP?.is_admin},
+ posts:async()=>{const d=await sel('posts',x=>x.order('created_at',{ascending:false}).limit(300));if(d)posts=d;const r=await sel('post_private');if(r)REAL=Object.fromEntries(r.map(x=>[x.post_id,x.author_id]))},
+ comments:async()=>{const d=await sel('comments',x=>x.order('created_at').limit(3000));if(d){CM={};d.forEach(c=>(CM[c.post_id]=CM[c.post_id]||[]).push(c))}},
+ likes:async()=>{const d=await sel('likes');if(d){LK={};d.forEach(l=>(LK[l.post_id]=LK[l.post_id]||new Set()).add(l.user_id))}},
+ follows:async()=>{const d=await sel('follows');if(d)FL=d},
+ stories:async()=>{const d=await sel('stories',x=>x.gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}));if(d)ST=d},
+ reports:async()=>{const d=await sel('reports',x=>x.order('created_at',{ascending:false}));if(d)RP=d},
+ saves:async()=>{const d=await sel('saves');if(d)SV=new Set(d.map(s=>s.post_id))},
+ messages:async()=>{const d=await sel('messages',x=>x.order('created_at').limit(2000));if(!d)return;const old=new Set(MS.map(m=>m.id));MS=d;buildChats();
+  if(ready)d.filter(m=>!old.has(m.id)&&m.recipient_id===me).slice(-1).forEach(m=>{if(!(tab==='chats'&&cur===m.sender_id))toast('💬 '+pn(m.sender_id)+': '+(m.text||'отправил(а) пост'))})},
+ crushes:async()=>{const d=await sel('crushes');if(d)CR=new Set(d.map(c=>c.to_id))},
+ matches:async()=>{const d=await sel('matches');if(!d)return;MT=d;d.forEach(m=>{const k=m.a+m.b;if(!shownM.has(k)){shownM.add(k);if(ready){const o=m.a===me?m.b:m.a;matchP=P[o];if(matchP){$('#mtx').textContent=`${matchP.name} тоже выбрал(а) вас. Это уведомление получили вы оба.`;$('#mt').showModal()}}}})},
+ go_events:async()=>{const d=await sel('go_events',x=>x.gt('ends_at',new Date(Date.now()-9e5).toISOString()).order('ends_at'));if(d)GE=d},
+ go_joins:async()=>{const d=await sel('go_joins');if(d)GJ=d},
+ pulse:async()=>{const d=await sel('pulse',x=>x.order('created_at',{ascending:false}));if(d)PL=d},
+ quiz_votes:async()=>{const d=await sel('quiz_votes',x=>x.gte('day',day(new Date(Date.now()-30*864e5))));if(d)QV=d}
+};
+function buildChats(){const o={};Object.keys(chats).forEach(k=>{if(!chats[k].length)o[k]=[]});
+ MS.forEach(m=>{const k=m.sender_id===me?m.recipient_id:m.sender_id;(o[k]=o[k]||[]).push([m.sender_id===me?'me':'them',m.text,m.post_id,m.created_at])});chats=o}
+const loadAll=()=>Promise.all(Object.values(LD).map(f=>f()));
+
+/* ---------- Realtime ---------- */
+const pend=new Set();let tm;
+function sched(t){pend.add(t);clearTimeout(tm);tm=setTimeout(async()=>{const L=[...pend];pend.clear();await Promise.all(L.map(t=>LD[t]()));L.every(t=>t==='likes'||t==='saves')?patchLikes():soft()},250)}
+function subscribe(){
+ const ch=sb.channel('db');Object.keys(LD).forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t},()=>sched(t)));
+ ch.subscribe(s=>{if(s==='SUBSCRIBED'&&ready)refresh()});
+ const pr=sb.channel('online',{config:{presence:{key:me}}});
+ pr.on('presence',{event:'sync'},()=>{online=Object.keys(pr.presenceState()).filter(k=>k!==me);upd()}).subscribe(s=>s==='SUBSCRIBED'&&pr.track({t:Date.now()}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)refresh()})}
+async function refresh(){await loadAll();soft()}
+const ikey=i=>i.id?'#'+i.id:(i.closest('.post')?'p'+i.closest('.post').dataset.id:null);
+const fkey=k=>k[0]==='#'?$(k):$(`.post[data-id="${k.slice(1)}"] .cf input`);
+function soft(){const a=document.activeElement,st=[];
+ document.querySelectorAll('#app input,#app textarea').forEach(i=>{const k=ikey(i);if(k&&i.value)st.push([k,i.value])});
+ const inApp=a&&a.matches&&a.matches('#app input,#app textarea'),fkx=inApp?ikey(a):null,ss=inApp?a.selectionStart:null;
+ const y=scrollY,tc=$('.tcards')?.scrollLeft||0;setAdminUI();render();scrollTo(0,y);if($('.tcards'))$('.tcards').scrollLeft=tc;
+ st.forEach(([k,v])=>{const i=fkey(k);if(i)i.value=v});
+ if(fkx){const i=fkey(fkx);if(i){i.focus();try{ss!=null&&i.setSelectionRange(ss,ss)}catch(e){}}}}
+function patchLikes(){document.querySelectorAll('.post').forEach(el=>{const id=+el.dataset.id,b=el.querySelector('[data-like]');b.classList.toggle('on',!!LK[id]?.has(me));b.querySelector('span').textContent=LK[id]?.size||0;el.querySelector('[data-save]').classList.toggle('saved',SV.has(id))})}
+const db=async(pr,msg,t)=>{const{error}=await pr;if(error){toast('Ошибка: '+error.message);return false}msg&&toast(msg);if(t){await LD[t]();soft()}return true};
+
+/* ---------- отрисовка ---------- */
+function postHtml(p){const w=who(p),on=!!LK[p.id]?.has(me),n=LK[p.id]?.size||0,cs=CM[p.id]||[],bg=p.img?`url(${esc(p.img)})`:grad(gi(p.id)),real=REAL[p.id],tgt=real||p.author_id;
+ return `<article class="post" data-id="${p.id}">
+ <div class="head"><div class="ava" style="background:${grad(w.g)}">${esc(w.e)}</div><div><b>${esc(w.n)}${w.fb?`<span class="fb">${esc(w.fb)}</span>`:''}</b><small>${ago(p.created_at)}${isAdmin&&real&&!p.author_id?` · 🕵️ автор: ${esc(pn(real))}`:''}</small></div><span class="tag">${p.pinned?'📌 ':''}${p.official?'📢 ':''}${esc(p.cat)}</span></div>
+ <div class="pic" data-dbl style="background-image:${bg}">${p.img?'':esc(p.emoji)}${p.cap?`<div class="cap">${esc(p.cap)}</div>`:''}<span class="heartpop">❤️</span></div>
+ <div class="acts"><button class="act ${on?'on':''}" data-like aria-label="Нравится">${ICON.heart}<span>${n}</span></button>
+ <button class="act" data-focus aria-label="Комментировать">${ICON.chat}<span>${cs.length}</span></button><button class="act" data-share aria-label="Отправить другу"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button><button class="act rp" data-a="report" data-v="${p.id}">🚩<span>Пожаловаться</span></button><span class="sp"></span>
+ <button class="act ${SV.has(p.id)?'saved':''}" data-save aria-label="Сохранить">${ICON.save}</button></div>
+ ${isAdmin?`<div class="adbar"><button data-a="pdel" data-v="${p.id}">🗑 Удалить</button><button data-a="ppin" data-v="${p.id}">${p.pinned?'📍 Открепить':'📌 Закрепить'}</button>${tgt&&tgt!==me?`<button data-a="pblk" data-v="${p.id}">${blocked(tgt)?'✅ Разблокировать':'⛔ Блок автора'}</button>`:''}</div>`:''}
+ <div class="body"><p>${esc(p.text)}</p>${cs.map(c=>`<div class="cm"><b>${esc(pn(c.author_id))}</b> ${esc(c.text)}${isAdmin?` <button class="xdel" data-a="cdel" data-v="${p.id}:${c.id}" aria-label="Удалить комментарий">✕</button>`:''}</div>`).join('')}
+ <div class="cf"><input placeholder="Добавить комментарий" aria-label="Комментарий"><button data-send>Отправить</button></div></div></article>`}
+const pr=(u,sub)=>`<button class="row2" data-chat="${u.id}"><span class="ava" style="background:${grad(u.id)}">${esc(u.avatar)}</span><span><b>${esc(u.name)}</b><small>${sub}</small></span></button>`;
+function bd(p){const mt=MP.interests||[],c=(p.interests||[]).filter(t=>mt.includes(t)),o=[];
+ if(p.corp&&p.corp===MP.corp)o.push('Один корпус');if(fk(p.faculty)&&fk(p.faculty)===fk(MP.faculty))o.push('Один факультет');
+ if(c.length>1)o.push(c.length+' общих интереса');else if(c.length)o.push('Общий интерес: '+ico(c[0]));return o.map(x=>`<span class="bd">${x}</span>`).join('')}
+function card(p){const c=CR.has(p.id);return `<div class="card"><div class="top"><span class="ava" style="background:${grad(p.id)}">${esc(p.avatar)}</span><div><b>${esc(p.name)}</b><div class="sm">${esc(p.faculty)}</div></div></div><p>${esc(p.bio)}</p><div class="tags">${bd(p)}${(p.interests||[]).map(t=>`<span class="tg">${ico(t)} ${esc(t)}</span>`).join('')}</div><div class="two"><button class="crush ${c?'sent':''}" data-crush="${p.id}">${c?'Краш отправлен тайно':'💘 Тайный краш'}</button><button class="msg" data-chat="${p.id}">Написать</button><button class="msg" data-a="prof" data-v="${p.id}">Профиль</button></div></div>`}
+function bub(m){const po=m[2]&&posts.find(x=>x.id===m[2]);return `<div class="bub ${m[0]==='me'?'me':''}">${m[2]?`<div class="mini" style="background:${po?grad(gi(po.id)):grad(0)}">${po?esc(po.emoji)+' '+esc(po.cap||po.text.slice(0,60)):'📎 Пост'}</div>`:''}${esc(m[1]||'')}</div>`}
+function hl(){document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+const people=()=>Object.values(P).filter(u=>u.id!==me);
+function streakN(){let n=0,d=new Date();const s=new Set(QV.filter(v=>v.user_id===me).map(v=>v.day));while(s.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function today(){
+ const free=online.map(id=>P[id]).filter(Boolean).slice(0,3).map(p=>`<div class="fr"><span class="ava">${esc(p.avatar)}</span><span>${esc(p.name)}</span><button class="mini2" data-invite="${p.id}">${inv.has(p.id)?'Позвали ✓':'☕ Позвать'}</button></div>`).join('')||'<div class="sm">Сейчас в сети никого. Позовите друзей!</div>';
+ const pulse=PLACES.map((r,i)=>{const x=PL.find(v=>v.place===i&&Date.now()-new Date(v.created_at)<108e5),mine=PL.find(v=>v.place===i&&v.user_id===me);
+  return `<div><div class="pl"><span>${r[0]} ${r[1]}</span><b>${x?SD[x.status]+' '+SL[x.status]:'⚪ Нет данных'}</b></div><div class="pl"><span class="sm">Сообщить:</span>${SD.map((d,k)=>`<button data-rep="${i}:${k}" class="${mine&&mine.status===k?'on':''}" aria-label="${SL[k]}">${d}</button>`).join('')}</div></div>`}).join('');
+ const tv=QV.filter(v=>v.day===day()),my=tv.find(v=>v.user_id===me),sum=tv.length;
+ const fc={};tv.forEach(v=>{const f=fk(P[v.user_id]?.faculty)||'—';fc[f]=(fc[f]||0)+1});
+ const fac=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const qz=!my?QZ.o.map((o,i)=>`<button class="opt" data-vote="${i}">${o[0]} ${o[1]}</button>`).join(''):QZ.o.map((o,i)=>{const c=tv.filter(v=>v.opt===i).length,pc=Math.round(c/sum*100);return `<div class="bar2"><i style="width:${pc}%"></i><span>${o[0]} ${o[1]}${i===my.opt?' ✓':''}</span><b>${pc}%</b></div>`}).join('')+`<div class="sm">Битва факультетов: ${fac.map(f=>esc(f[0])+' '+f[1]).join(' · ')||'пока нет голосов'}</div>`;
+ const karma=QV.filter(v=>v.user_id===me).length*10+PL.filter(v=>v.user_id===me).length*5,nx=new Date();nx.setHours(nx.getHours()+1,0,0,0);
+ return `<section class="today"><div class="tdy"><b>Сегодня в вузе</b><span>🔥 ${streakN()} дн. · ⭐ ${karma}</span></div><div class="tcards"><div class="tc"><b>⏱️ У вас окно</b><div class="sm">Следующая пара: <span class="tm" data-end="${nx.getTime()}"></span></div><div class="sm">Сейчас в сети:</div>${free}</div><div class="tc"><b>📡 Пульс кампуса</b><div class="sm">Данные от студентов. Каждый отчёт даёт +5 баллов.</div>${pulse}</div><div class="tc"><b>🗳️ Вопрос дня</b><div>${QZ.q}</div>${qz}</div></div></section>`}
+function upd(){const t=$('.today');if(!t||tab!=='feed')return;const s=t.querySelector('.tcards').scrollLeft;t.outerHTML=today();$('.tcards').scrollLeft=s;tick()}
+const seg=()=>`<div class="seg">${[['cards','Знакомства'],['go','🔥 Го сейчас']].map(a=>`<button class="chip" data-mv="${a[0]}" aria-pressed="${a[0]===mv}">${a[1]}</button>`).join('')}</div>`;
+function goCard(g){const j=GJ.some(x=>x.event_id===g.id&&x.user_id===me),n=GJ.filter(x=>x.event_id===g.id).length,mine=g.author_id===me;
+ return `<div class="card"><div class="top"><span class="ava" style="background:${grad(g.id%5)}">${esc(g.emoji)}</span><div><b>${esc(g.text)}</b><div class="sm">${esc(pn(g.author_id))} · <span class="tm" data-end="${new Date(g.ends_at).getTime()}"></span></div></div></div><div class="two" style="margin-top:12px;align-items:center"><span class="sm">Идут: ${n}</span>${mine?`<button class="join on" data-a="godel" data-v="${g.id}">Удалить</button>`:`<button class="join ${j?'on':''}" data-join="${g.id}">${j?'Вы идёте':'Я с тобой'}</button>`}</div></div>`}
+function tick(){document.querySelectorAll('.tm').forEach(e=>{const l=+e.dataset.end-Date.now();e.textContent=l<=0?'уже идут':`через ${Math.floor(l/60000)}:${String(Math.floor(l%60000/1000)).padStart(2,'0')}`})}setInterval(tick,1000);
+setInterval(()=>{if(!ready)return;const n=ST.length;ST=ST.filter(s=>new Date(s.expires_at)>Date.now());if(n!==ST.length)soft()},60000);
+function reqHtml(){const r=INREQ();return MP.is_closed&&r.length?`<h4 class="h3">Запросы на подписку</h4>${r.map(id=>`<div class="fr2"><span class="ava s2">${esc(P[id]?.avatar||'🙂')}</span><b>${esc(pn(id))}</b><button class="mini2" data-a="acc" data-v="${id}">Принять</button><button class="mini2 gh" data-a="dec" data-v="${id}">Отклонить</button></div>`).join('')}`:''}
+function render(){hl();const app=$('#app');if(tab==='admin'&&!isAdmin)tab='feed';
+ if(tab==='admin')return renderAdmin(app);
+ if(tab==='me'){const mine=posts.filter(p=>p.author_id===me),fe=FOLLOWERS(me).length,fg=FOLLOWING(me).length;
+  app.innerHTML=`<section class="prof"><div class="cover"></div><div class="ava big">${esc(MP.avatar)}</div><h2>${esc(MP.name)}${isAdmin?' <span class="fb">Администратор</span>':''}</h2><span class="fb" style="margin:0">${esc(MP.faculty||'Факультет не указан')}</span> <span class="fb" style="margin:0">${MP.is_closed?'🔒 Закрытый':'🌐 Открытый'}</span>${MP.is_blocked?'<div class="ban">⛔ Аккаунт заблокирован: публиковать, комментировать и писать нельзя</div>':''}<p>${esc(MP.bio)}</p><div class="stats"><div><b>${mine.length}</b><small>постов</small></div><button data-a="lst" data-v="fers"><b>${fe}</b><small>подписчики</small></button><button data-a="lst" data-v="fing"><b>${fg}</b><small>подписки</small></button><div><b>${SV.size}</b><small>сохранено</small></div></div><div class="seg" style="margin-top:12px"><button class="chip" data-a="priv" data-v="0" aria-pressed="${!MP.is_closed}">🌐 Открытый</button><button class="chip" data-a="priv" data-v="1" aria-pressed="${!!MP.is_closed}">🔒 Закрытый</button></div><p class="sm">${MP.is_closed?'Публикации и друзья видны только подписчикам. Запросы подтверждаете вы.':'Ваши публикации видят все студенты.'}</p>${reqHtml()}<button class="btn" id="ed">Редактировать профиль</button><button class="msg" style="width:100%;margin-top:8px" data-a="guest">👁 Посмотреть как гость</button><button class="msg" style="width:100%;margin-top:8px" data-a="logout">Выйти из аккаунта</button></section>${mine.length?`<div class="grid">${mine.map(p=>`<div style="background-image:${p.img?`url(${esc(p.img)})`:grad(gi(p.id))}">${p.img?'':esc(p.emoji)}</div>`).join('')}</div>`:'<div class="empty">Здесь появятся ваши публикации.<br>Нажмите «+ Пост», чтобы поделиться первым фото.</div>'}`;
+  $('#ed').onclick=()=>{$('#en').value=MP.name;$('#ef').value=MP.faculty||'';$('#eb').value=MP.bio||'';$('#ea').value=MP.avatar||'';$('#ek').value=MP.corp||'';
+   $('#ei').innerHTML=INT.map(i=>`<label class="tg"><input type="checkbox" value="${i[1]}" ${(MP.interests||[]).includes(i[1])?'checked':''}> ${i[0]} ${i[1]}</label>`).join('');$('#ep').showModal()};return}
+ if(tab==='search'){app.innerHTML=`<input class="in" id="q" placeholder="Поиск людей, постов и интересов" value="${esc(q)}" aria-label="Поиск"><div id="res" style="margin-top:12px"></div>`;
+  const f=()=>{const s=q.trim().toLowerCase(),r=$('#res');if(!s){r.innerHTML='<div class="empty">Введите имя, факультет или интерес, например «кофе».</div>';return}
+   const a=people().filter(p=>(p.name+(p.faculty||'')+(p.interests||[]).join(' ')).toLowerCase().includes(s)),b=posts.filter(p=>(p.text+who(p).n+p.cat+(p.cap||'')).toLowerCase().includes(s));
+   r.innerHTML=a.map(p=>pr(p,esc(p.faculty||''))).join('')+b.map(postHtml).join('')||'<div class="empty">Ничего не найдено. Попробуйте другое слово.</div>'};
+  $('#q').oninput=e=>{q=e.target.value;f()};f();return}
+ if(tab==='meet'&&mv==='go'){const gl=GE.map(goCard).join('')||'<div class="empty">Пока никто никуда не зовёт. Будьте первым!</div>';
+  app.innerHTML=seg()+`<div class="card"><b>🔥 Позвать на что-то сейчас</b><div class="two" style="margin:8px 0"><input class="in" id="ge" value="🌯" maxlength="4" style="width:70px"><select class="in" id="gm"><option value="15">через 15 мин</option><option value="30">через 30 мин</option><option value="60">через час</option></select></div><input class="in" id="gt" maxlength="120" placeholder="Например: кто в донерку?"><button class="btn" style="margin-top:8px;width:100%" data-a="gonew">Позвать</button></div>`+gl;tick();return}
+ if(tab==='meet'){const L=people().filter(p=>!p.is_blocked&&(mi==='Все'||(p.interests||[]).includes(mi))).sort((a,b)=>(b.interests||[]).filter(t=>(MP.interests||[]).includes(t)).length-(a.interests||[]).filter(t=>(MP.interests||[]).includes(t)).length);
+  app.innerHTML=`${seg()}<p class="sm">Знакомства для студентов 18+. Тайный краш виден только при взаимности.</p><div class="chips">${[['','Все'],...INT].map(i=>`<button class="chip" data-mi="${i[1]}" aria-pressed="${i[1]===mi}">${(i[0]+' '+i[1]).trim()}</button>`).join('')}</div>`+(L.map(card).join('')||'<div class="empty">Пока никого с таким интересом.</div>');return}
+ if(tab==='chats'){
+  if(cur){const u=P[cur]||{id:cur,name:'Студент',avatar:'🙂'};app.innerHTML=`<div class="two" style="align-items:center;margin-bottom:8px"><button class="act" data-back aria-label="Назад">←</button><span class="ava" style="background:${grad(u.id)}">${esc(u.avatar)}</span><b>${esc(u.name)}</b></div><div class="chatbox">${(chats[cur]||[]).map(bub).join('')}</div><div class="cf"><input id="ci" placeholder="Сообщение" aria-label="Сообщение"><button id="cs">Отправить</button></div>`;
+   $('#cs').onclick=send;$('#ci').onkeydown=e=>{if(e.key==='Enter')send()};scrollTo(0,document.body.scrollHeight);return}
+  const ids=Object.keys(chats).filter(id=>P[id]).sort((a,b)=>new Date(chats[b].at(-1)?.[3]||Date.now())-new Date(chats[a].at(-1)?.[3]||Date.now()));
+  app.innerHTML=ids.length?ids.map(id=>{const m=chats[id].at(-1)||[];return pr(P[id],m[2]?'Отправлен пост':esc(m[1]||'Новый чат'))}).join(''):'<div class="empty">Чатов пока нет. Найдите друзей в поиске или на вкладке «Знакомства».</div>';return}
+ /* лента */
+ const list=posts.filter(p=>filter==='Все'||p.cat===filter).sort((a,b)=>(b.pinned-a.pinned)||(new Date(b.created_at)-new Date(a.created_at)));
+ const seen=new Set(),sg=ST.filter(s=>!seen.has(s.author_id)&&seen.add(s.author_id));
+ app.innerHTML=today()+`<div class="stories"><button class="story" data-story="me"><div class="ring"><span style="background:var(--card)">➕</span></div>Ты</button>${sg.map(s=>`<button class="story" data-story="${s.author_id}"><div class="ring"><span style="background:var(--card)">${esc(s.emoji)}</span></div>${esc(pn(s.author_id).slice(0,10))}</button>`).join('')}</div>`
+  +`<div class="chips">${CATS.map(c=>`<button class="chip" data-chip="${c}" aria-pressed="${c===filter}">${c}</button>`).join('')}</div>`+(list.length?list.map(postHtml).join(''):'<div class="empty">В этой рубрике пока нет постов. Опубликуйте первый.</div>');tick()}
+
+/* ---------- действия ---------- */
+async function like(id,on){const s=LK[id]=LK[id]||new Set();on?s.add(me):s.delete(me);patchLikes();
+ const r=on?await sb.from('likes').insert({post_id:id,user_id:me}):await sb.from('likes').delete().match({post_id:id,user_id:me});
+ if(r.error){toast('Ошибка: '+r.error.message);await LD.likes();patchLikes()}}
+async function send(){if(ban())return;const i=$('#ci'),v=i.value.trim();if(!v)return;const id=cur;i.value='';
+ MS.push({id:nid(),sender_id:me,recipient_id:id,text:v,created_at:new Date().toISOString()});buildChats();soft();
+ await db(sb.from('messages').insert({id:nid(),recipient_id:id,text:v}),null,'messages')}
+const sendMsg=(to,text,post)=>db(sb.from('messages').insert({id:nid(),recipient_id:to,text,post_id:post||null}),null,'messages');
+$('#app').addEventListener('click',async e=>{const t=e.target;let b;const post=t.closest('.post'),id=post&&+post.dataset.id;
+ if(b=t.closest('[data-chip]')){filter=b.dataset.chip;render()}
+ else if(b=t.closest('[data-story]')){openStory(b.dataset.story)}
+ else if(t.closest('[data-share]')){shareId=id;openShare()}
+ else if(t.closest('[data-like]')){like(id,!LK[id]?.has(me))}
+ else if(t.closest('[data-focus]')){post.querySelector('.cf input').focus()}
+ else if(b=t.closest('[data-save]')){const on=!SV.has(id);on?(SV.add(id),toast('Сохранено')):SV.delete(id);patchLikes();const r=on?await sb.from('saves').insert({post_id:id,user_id:me}):await sb.from('saves').delete().match({post_id:id,user_id:me});if(r.error)toast('Ошибка: '+r.error.message)}
+ else if(t.closest('[data-send]')){const i=post.querySelector('.cf input'),v=i.value.trim();if(!v||ban())return;i.value='';const c={id:nid(),post_id:id,author_id:me,text:v.slice(0,1000)};(CM[id]=CM[id]||[]).push(c);soft();await db(sb.from('comments').insert(c),null,'comments')}
+ else if(b=t.closest('[data-chat]')){cur=b.dataset.chat;chats[cur]=chats[cur]||[];tab='chats';render();scrollTo(0,0)}
+ else if(b=t.closest('[data-mi]')){mi=b.dataset.mi;render()}
+ else if(b=t.closest('[data-crush]')){crush(b.dataset.crush)}
+ else if(t.closest('[data-back]')){cur=null;render()}
+ else if(b=t.closest('[data-mv]')){mv=b.dataset.mv;render()}
+ else if(b=t.closest('[data-rep]')){const[i,k]=b.dataset.rep.split(':').map(Number);if(await db(sb.from('pulse').upsert({place:i,user_id:me,status:k,created_at:new Date().toISOString()}),'Спасибо! +5 баллов','pulse'))upd()}
+ else if(b=t.closest('[data-vote]')){if(await db(sb.from('quiz_votes').insert({day:day(),user_id:me,opt:+b.dataset.vote}),'Голос принят','quiz_votes'))upd()}
+ else if(b=t.closest('[data-invite]')){const u=b.dataset.invite;await sendMsg(u,'У меня окно, я в 4 корпусе. Кофе?');inv.add(u);toast('Приглашение отправлено: '+pn(u));upd()}
+ else if(b=t.closest('[data-join]')){const eid=+b.dataset.join,g=GE.find(x=>x.id===eid),j=GJ.some(x=>x.event_id===eid&&x.user_id===me);
+  if(j){await db(sb.from('go_joins').delete().match({event_id:eid,user_id:me}),'Вы передумали','go_joins')}
+  else if(await db(sb.from('go_joins').insert({event_id:eid,user_id:me}),pn(g.author_id)+' ждёт вас. Вы идёте!','go_joins'))sendMsg(g.author_id,'Я с тобой: '+g.text)}
+ else if(b=t.closest('[data-a]')){A[b.dataset.a](b.dataset.v,b)}});
+$('#app').addEventListener('dblclick',e=>{const pic=e.target.closest('[data-dbl]');if(!pic)return;const id=+pic.closest('.post').dataset.id;if(!LK[id]?.has(me))like(id,true);const h=pic.querySelector('.heartpop');h.classList.add('go');setTimeout(()=>h.classList.remove('go'),800)});
+$('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cf input')&&e.target.id!=='ci')e.target.nextElementSibling.click()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;cur=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-send],[data-invite],[data-join],[data-sh],[data-rx],[data-story="me"],[data-crush],#svs,#cs,#pub,#openNew')&&ban()){e.stopImmediatePropagation();e.preventDefault()}},true);
+async function crush(id){if(CR.has(id)){if(await db(sb.from('crushes').delete().match({from_id:me,to_id:id}),'Краш отменён','crushes'))return;return}
+ const{data,error}=await sb.rpc('send_crush',{t:id});if(error){toast('Ошибка: '+error.message);return}CR.add(id);
+ if(data){const p=P[id];matchP=p;shownM.add(me<id?me+id:id+me);$('#mtx').textContent=`${p.name} тоже выбрал(а) вас. Это уведомление получили вы оба.`;$('#mt').showModal()}
+ else toast('Краш отправлен тайно. Человек не узнает, пока не будет взаимности');await LD.messages();soft()}
+$('#mtl').onclick=()=>$('#mt').close();$('#mtw').onclick=()=>{$('#mt').close();if(!matchP)return;cur=matchP.id;chats[cur]=chats[cur]||[];tab='chats';render();scrollTo(0,0)};
+function openShare(){$('#shl').innerHTML=people().map(p=>pr(p,esc(p.faculty||'')).replace('data-chat','data-sh')).join('');$('#sh').showModal()}
+$('#shl').onclick=async e=>{const b=e.target.closest('[data-sh]');if(!b||ban())return;const id=b.dataset.sh;$('#sh').close();if(await sendMsg(id,'',shareId))toast('Отправлено: '+pn(id))};
+$('#shc').onclick=()=>$('#sh').close();
+
+/* ---------- новый пост ---------- */
+const dlg=$('#dlg');
+function resetForm(){pendingFile=null;$('#txt').value='';$('#upl').innerHTML='<span>Нажмите, чтобы добавить фото</span><input type="file" accept="image/*" id="file">';bindFile()}
+function bindFile(){$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;pendingFile=f;const l=$('#upl');l.innerHTML='<img alt="Предпросмотр"><input type="file" accept="image/*" id="file">';l.querySelector('img').src=URL.createObjectURL(f);bindFile()}}
+function shrink(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('Не удалось обработать фото')),'image/jpeg',.82)};i.onerror=()=>no(new Error('Не удалось прочитать фото'));i.src=URL.createObjectURL(f)})}
+$('#openNew').onclick=()=>{resetForm();$('#off').checked=false;dlg.showModal()};
+$('#cancel').onclick=()=>dlg.close();
+$('#pub').onclick=async()=>{if(busy)return;const t=$('#txt').value.trim();if(!t&&!pendingFile){toast('Добавьте фото или текст');return}
+ busy=true;$('#pub').disabled=true;
+ try{let url=null;if(pendingFile){const b=await shrink(pendingFile),path=`${me}/${nid()}.jpg`,{error}=await sb.storage.from('post-images').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;url=sb.storage.from('post-images').getPublicUrl(path).data.publicUrl}
+  const cat=$('#cat').value,{error}=await sb.rpc('create_post',{p_id:nid(),p_cat:cat,p_text:t,p_cap:'',p_emoji:'📷',p_img:url,p_anon:cat==='Подслушано'&&!isAdmin,p_official:isAdmin&&$('#off').checked});
+  if(error)throw error;dlg.close();tab='feed';filter='Все';await LD.posts();render();scrollTo(0,0);toast('Опубликовано')}
+ catch(er){toast('Ошибка: '+(er.message||er))}finally{busy=false;$('#pub').disabled=false}};
+
+/* ---------- сторис ---------- */
+function openStory(a){if(a==='me'){$('#sdt').value='';$('#sd').showModal();return}
+ const seen=new Set(),order=ST.filter(s=>!seen.has(s.author_id)&&seen.add(s.author_id)).map(s=>s.author_id);
+ STV=order.flatMap(id=>ST.filter(s=>s.author_id===id).reverse());si=Math.max(0,STV.findIndex(s=>s.author_id===a));showStory()}
+function showStory(){const s=STV[si],v=$('#sv');clearTimeout(stm);v.hidden=false;v.style.background=grad(gi(s.id));$('#sve').textContent=s.emoji;$('#svn').textContent=pn(s.author_id);$('#svt').textContent=s.text;
+ $('#svf').textContent=P[s.author_id]?.is_admin?'Администратор':(P[s.author_id]?.faculty||'');$('#svdel').hidden=!(isAdmin||s.author_id===me);$('#svi').value='';
+ const i=v.querySelector('.sbar i');i.style.animation='none';i.offsetWidth;i.style.animation='';stm=setTimeout(nextStory,5000)}
+function nextStory(){si++;si<STV.length?showStory():closeStory()}
+function closeStory(){clearTimeout(stm);$('#sv').hidden=true}
+function sendStory(v,react){const s=STV[si];if(s.author_id!==me)sendMsg(s.author_id,react?`${v} на вашу историю`:`↩️ Ответ на историю: ${v}`);toast((react?'Реакция '+v:'Ответ отправлен')+' · '+pn(s.author_id))}
+$('#svx').onclick=closeStory;
+$('#svb').onclick=e=>{if(e.clientX<innerWidth/3){si=Math.max(0,si-1);showStory()}else nextStory()};
+document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>sendStory(b.dataset.rx,true));
+$('#svs').onclick=()=>{const v=$('#svi').value.trim();if(!v)return;sendStory(v,false);$('#svi').value=''};
+$('#svi').onfocus=()=>{clearTimeout(stm);$('#sv .sbar i').style.animationPlayState='paused'};
+$('#svi').onblur=()=>{if(!$('#svi').value&&!$('#sv').hidden)showStory()};
+$('#svdel').onclick=()=>{clearTimeout(stm);const s=STV[si];ask('Удалить историю?','История исчезнет из ленты.','Удалить',async()=>{closeStory();await db(sb.from('stories').delete().eq('id',s.id),'История удалена','stories')})};
+$('#sdc').onclick=()=>$('#sd').close();
+$('#sdo').onclick=async()=>{const t=$('#sdt').value.trim();if(!t){toast('Напишите текст истории');return}if(ban())return;
+ if(await db(sb.from('stories').insert({id:nid(),author_id:me,emoji:$('#sde').value.trim()||'📷',text:t.slice(0,200)}),'История опубликована на 24 часа','stories'))$('#sd').close()};
+
+/* ---------- профиль, подписки, жалобы, администратор ---------- */
+$('#ec').onclick=()=>$('#ep').close();
+$('#es').onclick=async()=>{const iv=[...document.querySelectorAll('#ei input:checked')].map(i=>i.value);
+ await db(sb.from('profiles').update({name:$('#en').value.trim()||MP.name,faculty:$('#ef').value.trim(),bio:$('#eb').value.trim(),avatar:$('#ea').value.trim()||'🙂',corp:+$('#ek').value||null,interests:iv}).eq('id',me),'Профиль обновлён','profiles');$('#ep').close()};
+function ask(t,x,ok,cb){$('#cft').textContent=t;$('#cfx').textContent=x;$('#cfo').textContent=ok;cfcb=cb;$('#cf').showModal()}
+$('#cfo').onclick=()=>{$('#cf').close();cfcb&&cfcb()};$('#cfc').onclick=()=>$('#cf').close();
+function openReport(id){rpId=id;document.querySelectorAll('[name=rr]').forEach(r=>r.checked=false);$('#rpn').value='';$('#rp').showModal()}
+$('#rpc').onclick=()=>$('#rp').close();
+$('#rps').onclick=async()=>{const r=document.querySelector('[name=rr]:checked');if(!r){toast('Выберите причину');return}
+ if(await db(sb.from('reports').insert({id:nid(),post_id:rpId,reporter_id:me,reason:r.value,note:$('#rpn').value.trim()}),'Жалоба отправлена модераторам'))$('#rp').close()};
+function adminBadge(){const n=RP.filter(r=>r.open&&posts.some(p=>p.id===r.post_id)).length;$('#nadm').innerHTML=`<span>🛡️</span>Админ${n?` <i class="cnt">${n}</i>`:''}`}
+function setAdminUI(){$('#nadm').hidden=!isAdmin;$('#hadm').style.display=isAdmin?'inline-block':'none';$('#offl').style.display=isAdmin?'block':'none';adminBadge()}
+function toggleBlock(id){const on=blocked(id),n=pn(id);ask(on?'Разблокировать '+n+'?':'Заблокировать '+n+'?',on?'Пользователь снова сможет публиковать, комментировать и писать.':'Пользователь не сможет публиковать, комментировать, писать сообщения и добавлять истории.',on?'Разблокировать':'Заблокировать',()=>db(sb.from('profiles').update({is_blocked:!on}).eq('id',id),on?n+' разблокирован(а)':n+' заблокирован(а)','profiles'))}
+function openLs(t,h,pid){lsP=pid||null;$('#lst').textContent=t;$('#lsb').innerHTML=h;if(!$('#ls').open)$('#ls').showModal()}
+$('#lsc').onclick=()=>$('#ls').close();
+$('#ls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+function profHtml(p){const cl=p.is_closed,f=FOLLOW().has(p.id),rq=REQS().has(p.id),lock=cl&&!f&&!isAdmin&&p.id!==me,mp=posts.filter(x=>x.author_id===p.id),fr=FOLLOWING(p.id).map(pn).slice(0,5);
+ const btn=p.id===me?'':f?`<button class="msg" data-a="unf" data-v="${p.id}">Вы подписаны ✓</button>`:rq?'<button class="msg" disabled>Запрос отправлен</button>':`<button class="crush" data-a="fol" data-v="${p.id}">${cl?'Отправить запрос':'Подписаться'}</button>`;
+ return `<div class="top"><span class="ava" style="background:${grad(p.id)}">${esc(p.avatar)}</span><div><b>${esc(p.name)}</b> <span class="fb">${cl?'🔒 Закрытый':'🌐 Открытый'}</span><div class="sm">${esc(p.faculty||'')}</div></div></div><p>${esc(p.bio)}</p>${btn}`+(lock?'<div class="lock">🔒 Закрытый профиль. Публикации и список друзей видны только подписчикам. Отправьте запрос на подписку.</div>':`<h4 class="h3">Публикации</h4>${mp.length?mp.map(x=>`<div class="sm">• ${esc(x.cap||x.text)}</div>`).join(''):'<div class="sm">Пока нет</div>'}<h4 class="h3">Друзья</h4><div class="sm">${esc(fr.join(', '))||'Пока нет'}</div>`)}
+const refProf=id=>{if($('#ls').open&&lsP===id)$('#lsb').innerHTML=profHtml(P[id])};
+const A={report:v=>openReport(+v),
+ pdel:v=>ask('Удалить пост?','Пост исчезнет у всех. Действие нельзя отменить.','Удалить',()=>db(sb.from('posts').delete().eq('id',+v),'Пост удалён','posts')),
+ ppin:async v=>{const p=posts.find(x=>x.id===+v);await db(sb.from('posts').update({pinned:!p.pinned}).eq('id',p.id),p.pinned?'Пост откреплён':'Пост закреплён','posts')},
+ pblk:v=>{const p=posts.find(x=>x.id===+v);toggleBlock(REAL[p.id]||p.author_id)},
+ cdel:v=>{const[pid,cid]=v.split(':').map(Number),c=(CM[pid]||[]).find(x=>x.id===cid);ask('Удалить комментарий?',(c?.text||'').slice(0,80),'Удалить',()=>db(sb.from('comments').delete().eq('id',cid),'Комментарий удалён','comments'))},
+ atab:v=>{at=v;render()},
+ rdis:v=>db(sb.from('reports').update({open:false}).eq('id',+v),'Жалоба отклонена','reports'),
+ ublk:v=>toggleBlock(v),
+ sdel:v=>ask('Удалить историю?','История исчезнет из ленты.','Удалить',()=>db(sb.from('stories').delete().eq('id',+v),'История удалена','stories')),
+ ann:async()=>{const t=$('#ant').value.trim();if(!t){toast('Введите текст объявления');return}const{error}=await sb.rpc('create_post',{p_id:nid(),p_cat:'Новости вуза',p_text:t,p_cap:'Официальное объявление',p_emoji:'📢',p_img:null,p_anon:false,p_official:true});if(error){toast('Ошибка: '+error.message);return}toast('Объявление опубликовано и закреплено');await LD.posts();render()},
+ alogout:()=>A.logout(),logout:async()=>{await sb.auth.signOut()},
+ priv:v=>db(sb.from('profiles').update({is_closed:v==='1'}).eq('id',me),v==='1'?'Профиль закрыт':'Профиль открыт','profiles'),
+ acc:v=>db(sb.from('follows').update({status:'accepted'}).match({follower_id:v,followee_id:me}),'Запрос принят: '+pn(v),'follows'),
+ dec:v=>db(sb.from('follows').delete().match({follower_id:v,followee_id:me}),'Запрос отклонён','follows'),
+ lst:v=>{const f=v==='fers',L=f?FOLLOWERS(me):[...FOLLOW()];openLs(f?'Подписчики':'Подписки',L.map(id=>`<div class="fr2"><span class="ava s2">${esc(P[id]?.avatar||'🙂')}</span><b>${esc(pn(id))}</b>${f?'':`<button class="mini2 gh" data-a="unf" data-v="${id}">Отписаться</button>`}</div>`).join('')||'<p class="sm">Пока пусто</p>')},
+ prof:v=>{const p=P[v];openLs(p.name,profHtml(p),v)},
+ fol:async v=>{if(ban())return;const cl=P[v].is_closed;if(await db(sb.from('follows').insert({follower_id:me,followee_id:v}),cl?'Запрос отправлен: '+pn(v):'Вы подписались: '+pn(v),'follows'))refProf(v)},
+ unf:async v=>{if(await db(sb.from('follows').delete().match({follower_id:me,followee_id:v}),'Вы отписались: '+pn(v),'follows')){if($('#lst').textContent==='Подписки')A.lst('fing');else refProf(v)}},
+ guest:()=>openLs(MP.name+' (глазами гостя)',MP.is_closed?'<div class="lock">🔒 Закрытый профиль. Публикации и список друзей скрыты. Нужен запрос на подписку.</div>':`<p>${esc(MP.bio)}</p><div class="sm">Подписчики: ${esc(FOLLOWERS(me).map(pn).join(', '))||'пока нет'}</div>`),
+ gonew:async()=>{const t=$('#gt').value.trim();if(!t){toast('Напишите, куда зовёте');return}if(ban())return;
+  if(await db(sb.from('go_events').insert({id:nid(),author_id:me,emoji:$('#ge').value.trim()||'🔥',text:t,ends_at:new Date(Date.now()+ +$('#gm').value*60000).toISOString()}),'Приглашение опубликовано','go_events'))$('#gt').value=''},
+ godel:v=>db(sb.from('go_events').delete().eq('id',+v),'Приглашение удалено','go_events')};
+function renderAdmin(app){const open=RP.filter(r=>r.open&&posts.some(p=>p.id===r.post_id)),anon=posts.filter(p=>!p.author_id),nb=Object.values(P).filter(u=>u.is_blocked).length;
+ const T=[['rep','Жалобы'],['usr','Пользователи'],['anon','Анонимки'],['st','Истории'],['ann','Объявление']];
+ let h=`<div class="cnts"><div><b>${open.length}</b><small>жалоб</small></div><div><b>${nb}</b><small>заблокировано</small></div><div><b>${posts.filter(p=>p.pinned).length}</b><small>закреплено</small></div></div><div class="chips">${T.map(t=>`<button class="chip" data-a="atab" data-v="${t[0]}" aria-pressed="${at===t[0]}">${t[1]}</button>`).join('')}</div>`;
+ const wh=p=>esc(who(p).n)+(!p.author_id?' (настоящий автор: '+esc(pn(REAL[p.id]))+')':'');
+ if(at==='rep')h+=open.map(r=>{const p=posts.find(x=>x.id===r.post_id);return `<div class="card"><b>🚩 ${esc(r.reason)}</b><div class="sm">от ${esc(pn(r.reporter_id))}${r.note?': '+esc(r.note):''}</div><p>${esc(p.cap||p.text).slice(0,120)}</p><div class="sm">Автор: ${wh(p)}</div><div class="two" style="margin-top:8px"><button class="msg" data-a="rdis" data-v="${r.id}">Отклонить</button><button class="msg" data-a="pdel" data-v="${p.id}">Удалить пост</button><button class="crush" data-a="pblk" data-v="${p.id}">Блок автора</button></div></div>`}).join('')||'<div class="empty">Открытых жалоб нет.</div>';
+ if(at==='usr')h+=Object.values(P).map(u=>{const b=u.is_blocked;return `<div class="card fr2"><b>${esc(u.name)}${u.id===me?' (вы)':''}${b?' <span class="fb" style="background:var(--heart);color:#fff">заблокирован</span>':''}</b>${u.id===me?'':`<button class="${b?'join':'crush'}" style="flex:none;padding:8px 14px" data-a="ublk" data-v="${u.id}">${b?'Разблокировать':'Заблокировать'}</button>`}</div>`}).join('');
+ if(at==='anon')h+=anon.map(p=>`<div class="card"><b>🕵️ ${esc(pn(REAL[p.id]))}</b><p>${esc(p.text)}</p><div class="two"><button class="msg" data-a="pdel" data-v="${p.id}">Удалить пост</button><button class="crush" data-a="pblk" data-v="${p.id}">Блок автора</button></div></div>`).join('')||'<div class="empty">Анонимных постов нет.</div>';
+ if(at==='st')h+=ST.map(s=>`<div class="card fr2"><span class="ava s2">${esc(s.emoji)}</span><b>${esc(pn(s.author_id))}<div class="sm">${esc(s.text)}</div></b><button class="crush" style="flex:none;padding:8px 14px" data-a="sdel" data-v="${s.id}">Удалить</button></div>`).join('')||'<div class="empty">Историй нет.</div>';
+ if(at==='ann')h+=`<div class="card"><b>📢 Официальное объявление</b><textarea class="in" id="ant" style="margin:8px 0;min-height:90px" placeholder="Текст объявления для всех студентов"></textarea><button class="btn" data-a="ann">Опубликовать и закрепить</button></div>`;
+ app.innerHTML=h+`<button class="msg" style="width:100%;margin-top:10px" data-a="alogout">Выйти из аккаунта</button>`}
+
+/* ---------- вход через Supabase Auth (код из письма) ---------- */
+let step=1,em='';
+$('#lgo').onclick=async()=>{const er=$('#er');em=$('#em').value.trim().toLowerCase();
+ if(CFG.url.includes('ВАШ')){er.textContent='Не заполнены CFG.url и CFG.key в index.html';return}
+ if(step===1){if(!$('#ag').checked){er.textContent='Подтвердите, что вам есть 18 лет';return}
+  if(!em.endsWith('@'+CFG.domain)||em.length<CFG.domain.length+2){er.textContent='Нужна университетская почта @'+CFG.domain;return}
+  $('#lgo').disabled=true;er.textContent='Отправляем код…';
+  const{error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});$('#lgo').disabled=false;
+  if(error){er.textContent=error.message;return}
+  step=2;$('#s1').style.display='none';$('#s2').style.display='grid';er.textContent='';$('#lsm').textContent='Код отправлен на '+em+'. Проверьте почту (и папку «Спам»).';$('#lgo').textContent='Войти'}
+ else{$('#lgo').disabled=true;const{error}=await sb.auth.verifyOtp({email:em,token:$('#cd').value.trim(),type:'email'});$('#lgo').disabled=false;
+  if(error){er.textContent='Неверный или просроченный код. Попробуйте ещё раз';return}er.textContent='';boot()}};
+async function boot(){const{data:{user}}=await sb.auth.getUser();if(!user)return;me=user.id;await loadAll();
+ if(!MP){await new Promise(r=>setTimeout(r,900));await LD.profiles()}
+ if(!MP){toast('Профиль не создан. Проверьте SQL-триггер handle_new_user');return}
+ $('#login')?.remove();setAdminUI();resetForm();render();ready=true;subscribe();tick()}
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()});
+bindFile();
+(async()=>{if(CFG.url.includes('ВАШ'))return;const{data:{session}}=await sb.auth.getSession();if(session)boot()})();
+
+</script>
+</body>
+</html>
