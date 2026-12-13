@@ -188,9 +188,13 @@ nav button{font-size:11px}nav button[hidden]{display:none}
 <dialog id="mt"><div class="m" style="text-align:center"><div style="font-size:56px">💞</div><h3>У вас взаимная симпатия!</h3><p id="mtx"></p><div class="row"><button class="ghost" id="mtl">Позже</button><button class="go" id="mtw">Написать</button></div></div></dialog>
 <dialog id="sh"><div class="m"><h3>Отправить пост другу</h3><div id="shl"></div><div class="row"><button class="ghost" id="shc">Закрыть</button></div></div></dialog>
 <div id="login"><div class="box"><h1 id="lg1">Козыбаевцы</h1><p class="sm">Вход только для студентов и сотрудников университета по университетской почте.</p>
-<div id="s1" style="display:grid;gap:12px"><input class="in" id="em" type="email" placeholder="name@nkzu.kz" autocomplete="email"><label class="sm"><input type="checkbox" id="ag"> Мне есть 18 лет, я учусь или работаю в университете</label></div>
-<div id="s2" style="display:none;gap:12px"><p class="sm" id="lsm"></p><input class="in" id="cd" inputmode="numeric" maxlength="10" placeholder="Код из письма"></div>
-<div class="err" id="er"></div><button class="btn" id="lgo">Получить код</button></div></div>
+<div class="seg" style="margin:0"><button class="chip" id="tIn" style="flex:1">Войти</button><button class="chip" id="tUp" style="flex:1">Создать аккаунт</button></div>
+<div id="fEm" style="display:grid"><input class="in" id="em" type="email" placeholder="name@nkzu.kz" autocomplete="email"></div>
+<div id="fIn" style="display:grid;gap:8px"><input class="in" id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button class="sm" id="lfg" style="text-align:left;text-decoration:underline">Забыли пароль? Восстановить по коду</button></div>
+<div id="fUp1" style="display:none"><label class="sm"><input type="checkbox" id="ag"> Мне есть 18 лет, я учусь или работаю в университете</label></div>
+<div id="fUp2" style="display:none;gap:12px"><p class="sm" id="lsm"></p><input class="in" id="cd" inputmode="numeric" maxlength="10" placeholder="Код из письма" autocomplete="one-time-code"></div>
+<div id="fUp3" style="display:none;gap:12px"><p class="sm">Почта подтверждена. Придумайте пароль (не короче 8 символов): им вы будете входить дальше.</p><input class="in" id="pw1" type="password" placeholder="Новый пароль" autocomplete="new-password"><input class="in" id="pw2" type="password" placeholder="Повторите пароль" autocomplete="new-password"></div>
+<div class="err" id="er"></div><button class="btn" id="lgo">Войти</button></div></div>
 <dialog id="cf"><div class="m" style="text-align:center"><div style="font-size:44px">⚠️</div><h3 id="cft"></h3><p id="cfx" class="sm"></p><div class="row"><button class="ghost" id="cfc">Отмена</button><button class="go" id="cfo" style="background:var(--heart);color:#fff">Подтвердить</button></div></div></dialog>
 <dialog id="rp"><div class="m"><h3>🚩 Пожаловаться на пост</h3><p class="sm">Выберите причину. Жалоба попадёт модераторам.</p><div class="rrs"><label class="rr"><input type="radio" name="rr" value="Спам">Спам</label><label class="rr"><input type="radio" name="rr" value="Оскорбление">Оскорбление</label><label class="rr"><input type="radio" name="rr" value="Фейк">Фейк</label><label class="rr"><input type="radio" name="rr" value="Другое">Другое</label></div><textarea id="rpn" placeholder="Комментарий (необязательно)"></textarea><div class="row"><button class="ghost" id="rpc">Отмена</button><button class="go" id="rps">Отправить</button></div></div></dialog>
 <dialog id="ls"><div class="m"><h3 id="lst"></h3><div id="lsb"></div><div class="row"><button class="ghost" id="lsc">Закрыть</button></div></div></dialog>
@@ -480,18 +484,39 @@ function renderAdmin(app){const open=RP.filter(r=>r.open&&posts.some(p=>p.id===r
  if(at==='ann')h+=`<div class="card"><b>📢 Официальное объявление</b><textarea class="in" id="ant" style="margin:8px 0;min-height:90px" placeholder="Текст объявления для всех студентов"></textarea><button class="btn" data-a="ann">Опубликовать и закрепить</button></div>`;
  app.innerHTML=h+`<button class="msg" style="width:100%;margin-top:10px" data-a="alogout">Выйти из аккаунта</button>`}
 
-/* ---------- вход через Supabase Auth (код из письма) ---------- */
-let step=1,em='';
-$('#lgo').onclick=async()=>{const er=$('#er');em=$('#em').value.trim().toLowerCase();
+/* ---------- авторизация: регистрация (почта → код → пароль), вход (почта + пароль) ---------- */
+let mode='in',step=1,em='';
+function setLogin(){const up=mode==='up',d=(id,on)=>$(id).style.display=on?'grid':'none';
+ $('#tIn').setAttribute('aria-pressed',!up);$('#tUp').setAttribute('aria-pressed',up);
+ d('#fEm',!up||step===1);d('#fIn',!up);d('#fUp1',up&&step===1);d('#fUp2',up&&step===2);d('#fUp3',up&&step===3);
+ $('#lfg').style.display=up?'none':'block';$('#er').textContent='';
+ $('#lgo').textContent=!up?'Войти':step===1?'Получить код':step===2?'Подтвердить код':'Создать аккаунт'}
+$('#tIn').onclick=()=>{mode='in';step=1;setLogin()};
+$('#tUp').onclick=()=>{mode='up';step=1;setLogin()};
+$('#lfg').onclick=()=>{mode='up';step=1;setLogin();$('#er').textContent='Укажите почту: вышлем код, затем вы зададите новый пароль'};
+$('#login').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#lgo').disabled)$('#lgo').click()});
+$('#lgo').onclick=async()=>{const er=$('#er'),btn=$('#lgo'),fail=m=>{er.textContent=m;btn.disabled=false};
  if(CFG.url.includes('ВАШ')){er.textContent='Не заполнены CFG.url и CFG.key в index.html';return}
- if(step===1){if(!$('#ag').checked){er.textContent='Подтвердите, что вам есть 18 лет';return}
-  if(!em.endsWith('@'+CFG.domain)||em.length<CFG.domain.length+2){er.textContent='Нужна университетская почта @'+CFG.domain;return}
-  $('#lgo').disabled=true;er.textContent='Отправляем код…';
-  const{error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});$('#lgo').disabled=false;
-  if(error){er.textContent=error.message;return}
-  step=2;$('#s1').style.display='none';$('#s2').style.display='grid';er.textContent='';$('#lsm').textContent='Код отправлен на '+em+'. Проверьте почту (и папку «Спам»).';$('#lgo').textContent='Войти'}
- else{$('#lgo').disabled=true;const{error}=await sb.auth.verifyOtp({email:em,token:$('#cd').value.trim(),type:'email'});$('#lgo').disabled=false;
-  if(error){er.textContent='Неверный или просроченный код. Попробуйте ещё раз';return}er.textContent='';boot()}};
+ if(step===1)em=$('#em').value.trim().toLowerCase();
+ btn.disabled=true;er.textContent='';
+ if(mode==='in'){const pw=$('#pw').value;if(!em||!pw)return fail('Введите почту и пароль');
+  const{error}=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(error)return fail(/invalid/i.test(error.message)?'Неверная почта или пароль':error.message);
+  btn.disabled=false;return boot()}
+ if(step===1){if(!$('#ag').checked)return fail('Подтвердите, что вам есть 18 лет');
+  if(!em.endsWith('@'+CFG.domain)||em.length<CFG.domain.length+2)return fail('Нужна университетская почта @'+CFG.domain);
+  er.textContent='Отправляем код…';
+  const{error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
+  if(error)return fail(error.message);
+  step=2;setLogin();btn.disabled=false;$('#lsm').textContent='Код отправлен на '+em+'. Проверьте почту (и папку «Спам»).';return}
+ if(step===2){const{error}=await sb.auth.verifyOtp({email:em,token:$('#cd').value.trim(),type:'email'});
+  if(error)return fail('Неверный или просроченный код. Попробуйте ещё раз');
+  step=3;setLogin();btn.disabled=false;return}
+ const p1=$('#pw1').value,p2=$('#pw2').value;
+ if(p1.length<8)return fail('Пароль должен быть не короче 8 символов');if(p1!==p2)return fail('Пароли не совпадают');
+ const{error}=await sb.auth.updateUser({password:p1});if(error)return fail(error.message);
+ btn.disabled=false;toast('Аккаунт создан');boot()};
+setLogin();
 async function boot(){const{data:{user}}=await sb.auth.getUser();if(!user)return;me=user.id;await loadAll();
  if(!MP){await new Promise(r=>setTimeout(r,900));await LD.profiles()}
  if(!MP){toast('Профиль не создан. Проверьте SQL-триггер handle_new_user');return}
@@ -503,3 +528,4 @@ bindFile();
 </script>
 </body>
 </html>
+
